@@ -1,6 +1,9 @@
 package ui;
 
 import java.util.Scanner;
+import domain.Member;
+import service.PaymentService;
+import java.util.List;
 
 public class UserInterface {
 
@@ -33,6 +36,10 @@ public class UserInterface {
                     running = false;
                     break;
 
+                case 3: //  Aktivér US4, når der findes en fælles List<Member> tilgængelig i UserInterface.
+                  //  showTotalMembershipFee(members);
+                    break;
+
                 default:
                     System.out.println("Ugyldigt valg");
             }
@@ -44,7 +51,17 @@ public class UserInterface {
         System.out.println("=== MENU ===");
         System.out.println("1.Opret medlem");
         System.out.println("2.Vis alle medlemmer");
+        System.out.println("3.Se samlet kontingentindtægt");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
+    }
+    public void showTotalMembershipFee(List<Member> members) {
+
+        PaymentService paymentService = new PaymentService();
+
+        double total =
+                paymentService.calculateTotalMembershipFee(members);
+
+        System.out.println("Samlet forventet kontingentindtægt: " + total + " kr.");
     }
 }
