@@ -1,0 +1,61 @@
+@startuml
+class Formand
+
+class Member {
+    memberNumber : int
+    name : String
+    birthDate : LocalDate
+}
+
+enum MembershipType {
+    ACTIVE
+    PASSIVE
+}
+
+class CompetitionSwimmer
+
+class Trainer
+
+class Discipline {
+    name : String
+}
+
+class Payment {
+    amount : double
+    paymentDate : LocalDate
+}
+
+class TrainingResult {
+    time : double
+    date : LocalDate
+}
+
+class CompetitionResult {
+    placement : int
+    time : double
+    date : LocalDate
+}
+
+' Arv
+Member <|-- CompetitionSwimmer
+
+' Medlemskab
+Member "1" --> "1" MembershipType
+
+' Betalinger
+Member "1" -- "0..*" Payment
+
+' Konkurrencesvømmere
+CompetitionSwimmer "1" --> "1" Trainer
+CompetitionSwimmer "1" -- "1..*" Discipline
+
+' Resultater
+CompetitionSwimmer "1" -- "0..*" TrainingResult
+CompetitionSwimmer "1" -- "0..*" CompetitionResult
+
+TrainingResult "*" --> "1" Discipline
+CompetitionResult "*" --> "1" Discipline
+
+' Administration
+Formand "1" -- "0..*" Member : administrerer
+@enduml

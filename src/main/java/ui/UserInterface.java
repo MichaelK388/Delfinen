@@ -1,16 +1,20 @@
 package ui;
 
+import java.time.LocalDate;
 import java.util.Scanner;
 import domain.Member;
 import service.PaymentService;
 import java.util.List;
+import java.util.ArrayList;
 
 public class UserInterface {
 
     private Scanner scanner;
+    private List<Member> members;
 
     public UserInterface() {
         scanner = new Scanner(System.in);
+        members = new ArrayList<>();
     }
 
     public void startProgram() {
@@ -36,8 +40,11 @@ public class UserInterface {
                     running = false;
                     break;
 
-                case 3: //  Aktivér US4, når der findes en fælles List<Member> tilgængelig i UserInterface.
-                  //  showTotalMembershipFee(members);
+                case 3:
+                    showTotalMembershipFee(members);
+                    break;
+                case 4:
+                    showMembersInArrears(members);
                     break;
 
                 default:
@@ -52,6 +59,7 @@ public class UserInterface {
         System.out.println("1.Opret medlem");
         System.out.println("2.Vis alle medlemmer");
         System.out.println("3.Se samlet kontingentindtægt");
+        System.out.println("4.Vis Medlemmer i restance");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
@@ -63,5 +71,19 @@ public class UserInterface {
                 paymentService.calculateTotalMembershipFee(members);
 
         System.out.println("Samlet forventet kontingentindtægt: " + total + " kr.");
+    }
+    public void showMembersInArrears(List<Member> members) {
+        System.out.println("=== Medlemmer i restance ===");
+        boolean foundMembers = false;
+        for (Member member : members) {
+            if (!member.hasPaid()) {
+                double amountOwed = member.calculateMembershipFee(LocalDate.now());
+                System.out.println(member.getName() + " skylder " + amountOwed + " kr.");
+                foundMembers = true;
+            }
+        }
+    if (!foundMembers) {
+        System.out.println("Ingen medlemmer er i restance");
+    }
     }
 }

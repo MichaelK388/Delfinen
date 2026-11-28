@@ -73,7 +73,22 @@ public class PaymentServiceTest {
 
         assertEquals(2600, result);
     }
+    @Test
+    void memberShouldBeInArrearsWhenNotPaid() {
+
+        Member member = new Member(
+                1,
+                "John",
+                LocalDate.of(2000, 1, 1),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of()
+        );
+
+        assertFalse(member.hasPaid());
     }
+
+}
 
 
 
