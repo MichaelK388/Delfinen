@@ -2,6 +2,7 @@ package service;
 
 import domain.Member;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class PaymentService {
@@ -26,5 +27,12 @@ public class PaymentService {
         }
         return false;
     }
+    public double calculateTotalMembershipFee(List<Member> members) {
+        double total = 0;
+        for (Member member : members){
+            total += member.calculateMembershipFee(LocalDate.now());
 
+        }
+        return total;
+    }
 }

@@ -28,7 +28,7 @@ class MemberTest {
     }
 
     @Test
-    void newMemberHasNotPaid(){
+    void newMemberHasNotPaid() {
 
         Member member = new Member(
                 1,
@@ -42,7 +42,7 @@ class MemberTest {
     }
 
     @Test
-    void paymentStatusCanBeChanged(){
+    void paymentStatusCanBeChanged() {
 
         Member member = new Member(1,
                 "John",
@@ -55,5 +55,4 @@ class MemberTest {
 
         assertTrue(member.hasPaid());
     }
-
 }

@@ -13,6 +13,9 @@ public class Member {
     private MembershipType membershipType;
     private SwimmerType swimmerType;
     private List<Discipline> disciplines;
+
+    private List<TrainingResult> trainingResults = new ArrayList<>();
+    
     private boolean hasPaid;
     private List<CompetitionResult> competitionResults;
 
@@ -71,4 +74,24 @@ public class Member {
         }
         return 1600;
     }
+    public void addTrainingResult(TrainingResult result) {
+    trainingResults.add(result);
+    }
+    public List<TrainingResult> getTrainingResults() {
+    return trainingResults;
+    }
+    public TrainingResult getBestTrainingResult(Discipline discipline) {
+    TrainingResult bestResult = null;
+
+    for (TrainingResult result : trainingResults) {
+        if (result.getDiscipline() == discipline) {
+            if (bestResult == null ||
+                    result.getTimeInHundredths() < bestResult.getTimeInHundredths()) {
+                bestResult = result;
+            }
+        }
+    }
+    return bestResult;
+    }
+
 }
