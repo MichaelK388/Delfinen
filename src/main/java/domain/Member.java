@@ -17,6 +17,7 @@ public class Member {
     private List<TrainingResult> trainingResults = new ArrayList<>();
     
     private boolean hasPaid;
+    private List<CompetitionResult> competitionResults;
 
     public Member(int memberNumber, String name, LocalDate birthDate, MembershipType membershipType, SwimmerType swimmerType, List<Discipline> disciplines) {
         this.memberNumber = memberNumber;
@@ -26,6 +27,7 @@ public class Member {
         this.swimmerType = swimmerType;
         this.disciplines = disciplines;
         this.hasPaid = false;
+        this.competitionResults = new ArrayList<>();
     }
 
     public int getMemberNumber(){
@@ -48,6 +50,11 @@ public class Member {
     }
     public SwimmerType getSwimmerType() {
         return swimmerType;
+    }
+
+    public List<CompetitionResult> getCompetitionResults(){return competitionResults;}
+    public void addCompetitionResult(CompetitionResult result) {
+        competitionResults.add(result);
     }
 
     public List<Discipline> getDisciplines() {
