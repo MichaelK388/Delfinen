@@ -55,4 +55,44 @@ class MemberTest {
 
         assertTrue(member.hasPaid());
     }
+    @Test
+    void juniorCompetitionSwimmerShouldBeUnder18() {
+        Member member = new Member(
+                1,
+                "Junior",
+                LocalDate.now().minusYears(16),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of(Discipline.CRAWL)
+        );
+
+        assertTrue(member.getAge(LocalDate.now()) < 18);
+    }
+    @Test
+    void seniorCompetitionSwimmerShouldBe18OrOlder() {
+        Member member = new Member(
+                2,
+                "Senior",
+                LocalDate.now().minusYears(25),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of(Discipline.CRAWL)
+        );
+
+        assertTrue(member.getAge(LocalDate.now()) >= 18);
+    }
+    @Test
+    void competitionSwimmerShouldHaveDisciplines() {
+        Member member = new Member(
+                3,
+                "Test",
+                LocalDate.now().minusYears(20),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of(Discipline.CRAWL)
+        );
+
+        assertFalse(member.getDisciplines().isEmpty());
+    }
+
 }
