@@ -43,19 +43,27 @@ public class UserInterface {
                 case 2:
                     showAllMembers();
                     break;
+                case 3:
+                    showJuniorTeam(members);
+                    break;
+
+                case 4:
+                    showSeniorTeam(members);
+                    break;
+                case 5:
+                    showTotalMembershipFee(members);
+                    break;
+                case 6:
+                    showMembersInArrears(members);
+                    break;
+
 
                 case 0:
                     System.out.println("Program afsluttes...");
                     running = false;
                     break;
 
-                case 3:
-                    showTotalMembershipFee(members);
-                    break;
 
-                case 4:
-                    showMembersInArrears(members);
-                    break;
 
                 default:
                     System.out.println("Ugyldigt valg");
@@ -115,8 +123,10 @@ public class UserInterface {
         System.out.println("=== MENU ===");
         System.out.println("1.Opret medlem");
         System.out.println("2.Vis alle medlemmer");
-        System.out.println("3.Se samlet kontingentindtægt");
-        System.out.println("4.Vis Medlemmer i restance");
+        System.out.println("3.Vis juniorhold");
+        System.out.println("4.Vis seniorhold");
+        System.out.println("5.Se samlet kontingentindtægt");
+        System.out.println("6.Vis Medlemmer i restance");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
@@ -151,6 +161,52 @@ public class UserInterface {
 
         if (!foundMembers) {
             System.out.println("Ingen medlemmer er i restance");
+        }
+    }
+    public void showJuniorTeam(List<Member> members) {
+
+        System.out.println("=== Juniorhold ===");
+
+        boolean found = false;
+
+        for (Member member : members) {
+
+            if (member.getSwimmerType() == SwimmerType.COMPETITION
+                    && member.getAge(LocalDate.now()) < 18) {
+
+                System.out.println("Navn: " + member.getName());
+                System.out.println("Discipliner: " + member.getDisciplines());
+                System.out.println();
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Ingen juniorsvømmere fundet.");
+        }
+    }
+    public void showSeniorTeam(List<Member> members) {
+
+        System.out.println("=== Seniorhold ===");
+
+        boolean found = false;
+
+        for (Member member : members) {
+
+            if (member.getSwimmerType() == SwimmerType.COMPETITION
+                    && member.getAge(LocalDate.now()) >= 18) {
+
+                System.out.println("Navn: " + member.getName());
+                System.out.println("Discipliner: " + member.getDisciplines());
+                System.out.println();
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Ingen seniorsvømmere fundet.");
         }
     }
 }
