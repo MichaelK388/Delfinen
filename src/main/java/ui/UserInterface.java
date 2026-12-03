@@ -2,11 +2,13 @@ package ui;
 
 import java.time.LocalDate;
 import java.util.Scanner;
-import domain.Member;
-import service.PaymentService;
 import java.util.List;
 import java.util.ArrayList;
+import domain.Member;
+import domain.MembershipType;
+import domain.SwimmerType;
 import domain.Discipline;
+import service.PaymentService;
 import service.TopFiveService;
 import service.TopSwimmer;
 
@@ -15,11 +17,16 @@ public class UserInterface {
     private Scanner scanner;
     private List<Member> members;
 
+    // Constructor fra master
     public UserInterface() {
         scanner = new Scanner(System.in);
         members = new ArrayList<>();
     }
-
+    // Constructor fra US2
+    public UserInterface(List<Member> members) {
+        scanner = new Scanner(System.in);
+        this.members = members;
+    }
     public void startProgram() {
         boolean running = true;
 
@@ -35,7 +42,7 @@ public class UserInterface {
                     break;
 
                 case 2:
-                    System.out.println("Vis alle medlemmer");
+                    showAllMembers();
                     break;
 
                 case 0:
@@ -60,6 +67,51 @@ public class UserInterface {
             }
         }
     }
+    private void showAllMembers() {
+
+        System.out.println("\n===== MEDLEMSOVERSIGT =====");
+
+        if (members.isEmpty()) {
+            System.out.println("Der er ingen medlemmer registreret.");
+            return;
+        }
+
+        for (Member member : members) {
+            System.out.println("Medlemsnummer: " + member.getMemberNumber());
+            System.out.println("Navn:          " + member.getName());
+            System.out.println("Fødselsdato:   " + member.getBirthDate());
+
+            int age = member.getAge(LocalDate.now());
+            System.out.println("Alder:         " + age);
+
+            String memberCategory;
+
+            if (age < 18) {
+                memberCategory = "Junior";
+            } else {
+                memberCategory = "Senior";
+            }
+
+            System.out.println("Medlemstype:   " + memberCategory);
+
+            String activity;
+
+            if (member.getMembershipType() == MembershipType.PASSIVE) {
+                activity = "Passivt medlem";
+            } else if (member.getSwimmerType() == SwimmerType.EXERCISE) {
+                activity = "Motionssvømmer";
+            } else {
+                activity = "Konkurrencesvømmer";
+            }
+
+            System.out.println("Aktivitetsform: " + activity);
+            System.out.println("Medlemsform:   " + member.getMembershipType());
+            System.out.println("Svømmetype:    " + member.getSwimmerType());
+            System.out.println("Discipliner:   " + member.getDisciplines());
+            System.out.println("----------------------------");
+        }
+        System.out.println("Antal medlemmer: " + members.size());
+    }
     private void printMenu() {
         System.out.println();
         System.out.println("=== MENU ===");
@@ -78,20 +130,27 @@ public class UserInterface {
         double total =
                 paymentService.calculateTotalMembershipFee(members);
 
-        System.out.println("Samlet forventet kontingentindtægt: " + total + " kr.");
+        System.out.println("Samlet forventet kontingentindtægt: "
+                + total + " kr.");
     }
     public void showMembersInArrears(List<Member> members) {
         System.out.println("=== Medlemmer i restance ===");
+
         boolean foundMembers = false;
+
         for (Member member : members) {
             if (!member.hasPaid()) {
-                double amountOwed = member.calculateMembershipFee(LocalDate.now());
-                System.out.println(member.getName() + " skylder " + amountOwed + " kr.");
+                double amountOwed =
+                        member.calculateMembershipFee(LocalDate.now());
+
+                System.out.println(member.getName()
+                        + " skylder " + amountOwed + " kr.");
+
                 foundMembers = true;
             }
         }
-    if (!foundMembers) {
-        System.out.println("Ingen medlemmer er i restance");
+        if (!foundMembers) {
+            System.out.println("Ingen medlemmer er i restance");
         }
     }
     private void showTopFive() { //case 5: showTopFive(); + 5. Vis Top 5 svømmere.
