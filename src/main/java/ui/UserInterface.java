@@ -8,6 +8,8 @@ import domain.Member;
 import domain.MembershipType;
 import domain.SwimmerType;
 import service.PaymentService;
+import domain.TrainingResult;
+import domain.CompetitionResult;
 
 public class UserInterface {
 
@@ -55,6 +57,13 @@ public class UserInterface {
                     break;
                 case 6:
                     showMembersInArrears(members);
+                    break;
+                case 7:
+                    showTrainingResults();
+                    break;
+
+                case 8:
+                    showCompetitionResults();
                     break;
 
 
@@ -127,6 +136,8 @@ public class UserInterface {
         System.out.println("4.Vis seniorhold");
         System.out.println("5.Se samlet kontingentindtægt");
         System.out.println("6.Vis Medlemmer i restance");
+        System.out.println("7.Se træningsresultater");
+        System.out.println("8.Se stævneresultater");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
@@ -207,6 +218,44 @@ public class UserInterface {
 
         if (!found) {
             System.out.println("Ingen seniorsvømmere fundet.");
+        }
+    }
+    private void showTrainingResults() {
+
+        System.out.print("Indtast medlemsnummer: ");
+        int memberNumber = scanner.nextInt();
+        scanner.nextLine();
+
+        PaymentService paymentService = new PaymentService();
+
+        Member member =
+                paymentService.findMemberByNumber(members, memberNumber);
+        if (member == null) {
+            System.out.println("Medlem ikke fundet.");
+            return;
+        }
+        for (TrainingResult result : member.getTrainingResults()) {
+            System.out.println("Disciplin: " + result.getDiscipline() + ", Dato: " + result.getDate() + ", Tid: " + result.getTimeInHundredths()
+            );
+        }
+    }
+    private void showCompetitionResults() {
+
+        System.out.print("Indtast medlemsnummer: ");
+        int memberNumber = scanner.nextInt();
+        scanner.nextLine();
+
+        PaymentService paymentService = new PaymentService();
+
+        Member member = paymentService.findMemberByNumber(members, memberNumber);
+
+        if (member == null) {
+            System.out.println("Medlem ikke fundet.");
+            return;
+        }
+
+        for (CompetitionResult result : member.getCompetitionResults()) {
+            System.out.println("Stævne: " + result.getCompetitionName() + ", Dato: " + result.getDate() + ", Disciplin: " + result.getDiscipline() + ", Placering: " + result.getPlacement() + ", Tid: " + result.getTime());
         }
     }
 }

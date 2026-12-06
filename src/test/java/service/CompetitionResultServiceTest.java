@@ -35,4 +35,29 @@ public class CompetitionResultServiceTest {
         assertEquals(1, member.getCompetitionResults().size());
         assertTrue(member.getCompetitionResults().contains(result));
     }
+
+    @Test
+    void getCompetitionResultsReturnsMembersResults() {
+
+        Member member = new Member(
+                1,
+                "William",
+                LocalDate.of(2000,1,1),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of(Discipline.CRAWL));
+
+        CompetitionResult result = new CompetitionResult(
+                        "DM 2026",
+                        LocalDate.now(),
+                        Discipline.CRAWL,
+                        1,
+                        55.32);
+
+        member.addCompetitionResult(result);
+
+        CompetitionResultService service = new CompetitionResultService();
+
+        assertEquals(1, service.getCompetitionResults(member).size());
+    }
 }

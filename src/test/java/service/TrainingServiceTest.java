@@ -1,9 +1,6 @@
 package service;
 
-import domain.Member;
-import domain.Discipline;
-import domain.MembershipType;
-import domain.SwimmerType;
+import domain.*;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
@@ -111,5 +108,24 @@ class TrainingServiceTest {
         );
 
         assertTrue(member.getTrainingResults().isEmpty());
+    }
+    @Test
+    void getTrainingResultsReturnsMembersResults() {
+
+        Member member = new Member(
+                1,
+                "William",
+                LocalDate.of(2000,1,1),
+                MembershipType.ACTIVE,
+                SwimmerType.COMPETITION,
+                List.of(Discipline.CRAWL));
+
+        TrainingResult result = new TrainingResult(Discipline.CRAWL, LocalDate.now(), 5500);
+
+        member.addTrainingResult(result);
+
+        TrainingService service = new TrainingService();
+
+        assertEquals(1, service.getTrainingResults(member).size());
     }
 }
