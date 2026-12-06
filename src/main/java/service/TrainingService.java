@@ -4,6 +4,7 @@ import domain.Discipline;
 import domain.TrainingResult;
 import domain.SwimmerType;
 import java.time.LocalDate;
+import java.util.List;
 
 public class TrainingService {
 
@@ -35,5 +36,8 @@ public class TrainingService {
                 member.addTrainingResult(newResult);
                 System.out.println("Træningstiden er registreret, men den er ikke en ny personlig rekord.");
                 }
+    }
+    public List<TrainingResult> getTrainingResults(Member member) {
+        return member.getTrainingResults();
     }
 }
