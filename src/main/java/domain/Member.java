@@ -93,5 +93,20 @@ public class Member {
     }
     return bestResult;
     }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setMembershipType(MembershipType membershipType) {
+        this.membershipType = membershipType;
+    }
+
+    public void setSwimmerType(SwimmerType swimmerType) {
+        this.swimmerType = swimmerType;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
 
 }
