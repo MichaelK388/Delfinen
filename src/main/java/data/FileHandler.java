@@ -104,5 +104,40 @@ public class FileHandler {
 
         return members;
     }
+    public void loadPayments(List<Member> members) {
+
+        try (BufferedReader reader =
+                     new BufferedReader(new FileReader("payments.csv"))) {
+
+            reader.readLine(); // spring header over
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] data = line.split(";");
+
+                int memberNumber =
+                        Integer.parseInt(data[0]);
+
+                boolean paid =
+                        Boolean.parseBoolean(data[2]);
+
+                for (Member member : members) {
+
+                    if (member.getMemberNumber() == memberNumber) {
+
+                        member.setHasPaid(paid);
+                        break;
+                    }
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println("Fejl ved indlæsning af betalinger: "
+                    + e.getMessage());
+        }
+    }
+
 
 }

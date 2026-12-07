@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.Scanner;
 import java.util.List;
 import java.util.ArrayList;
+
+import data.FileHandler;
 import domain.Member;
 import domain.MembershipType;
 import domain.SwimmerType;
@@ -55,6 +57,10 @@ public class UserInterface {
 //                    break;
                 case 6:
                     showMembersInArrears(members);
+                    break;
+
+                case 7:
+                    registerPayment();
                     break;
 
 
@@ -127,6 +133,7 @@ public class UserInterface {
         System.out.println("4.Vis seniorhold");
         System.out.println("5.Se samlet kontingentindtægt");
         System.out.println("6.Vis Medlemmer i restance");
+        System.out.println("7.Registrer betaling");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
@@ -141,6 +148,36 @@ public class UserInterface {
 //        System.out.println("Samlet forventet kontingentindtægt: "
 //                + total + " kr.");
 //    }
+private void registerPayment() {
+
+    System.out.print("Indtast medlemsnummer: ");
+    int memberNumber = scanner.nextInt();
+    scanner.nextLine();
+
+    PaymentService paymentService =
+            new PaymentService();
+
+    boolean success =
+            paymentService.registerPayment(
+                    members,
+                    memberNumber);
+
+    if (success) {
+
+        Member member =
+                paymentService.findMemberByNumber(
+                        members,
+                        memberNumber);
+
+        FileHandler fileHandler = new FileHandler();
+        fileHandler.savePayment(member);
+
+        System.out.println("Betaling registreret.");
+
+    } else {
+        System.out.println("Medlem ikke fundet.");
+    }
+}
 
     public void showMembersInArrears(List<Member> members) {
         System.out.println("=== Medlemmer i restance ===");

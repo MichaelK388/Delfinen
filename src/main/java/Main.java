@@ -13,6 +13,8 @@ public class Main {
 
         List<Member> members = fileHandler.loadMembers();
 
+        fileHandler.loadPayments(members);
+
         UserInterface userInterface = new UserInterface(members);
 
         userInterface.startProgram();
