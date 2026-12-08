@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.Scanner;
 import java.util.List;
 import java.util.ArrayList;
+
+import data.FileHandler;
 import domain.Member;
 import domain.MembershipType;
 import domain.SwimmerType;
@@ -57,6 +59,9 @@ public class UserInterface {
                     break;
                 case 7:
                     showTopFive();
+                    break;
+                case 8:
+                    registerPayment();
                     break;
                 case 0:
                     System.out.println("Program afsluttes...");
@@ -123,6 +128,7 @@ public class UserInterface {
         System.out.println("5.Se samlet kontingentindtægt");
         System.out.println("6.Vis Medlemmer i restance");
         System.out.println("7.Vis Top 5 svømmere");
+        System.out.println("8.Registrer betaling");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
@@ -269,6 +275,36 @@ public class UserInterface {
         }
         if (!found) {
             System.out.println("Ingen seniorsvømmere fundet.");
+        }
+    }
+    private void registerPayment() {
+
+        System.out.print("Indtast medlemsnummer: ");
+        int memberNumber = scanner.nextInt();
+        scanner.nextLine();
+
+        PaymentService paymentService = new PaymentService();
+
+        boolean success =
+                paymentService.registerPayment(
+                        members,
+                        memberNumber);
+
+        if (success) {
+
+            Member member =
+                    paymentService.findMemberByNumber(
+                            members,
+                            memberNumber);
+
+            FileHandler fileHandler = new FileHandler();
+            fileHandler.savePayment(member);
+
+            System.out.println("Betaling registreret.");
+
+        } else {
+
+            System.out.println("Medlem ikke fundet.");
         }
     }
 }
