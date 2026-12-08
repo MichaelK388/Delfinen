@@ -13,6 +13,7 @@ import domain.Discipline;
 import service.PaymentService;
 import service.TopFiveService;
 import service.TopSwimmer;
+import service.MemberCreation;
 
 public class UserInterface {
 
@@ -40,7 +41,7 @@ public class UserInterface {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Opret medlem");
+                    createMember();
                     break;
                 case 2:
                     showAllMembers();
@@ -306,5 +307,83 @@ public class UserInterface {
 
             System.out.println("Medlem ikke fundet.");
         }
+    }
+    private void createMember() {
+        System.out.println("Opret medlem");
+
+        System.out.println("Indtast navn:");
+        String name = scanner.nextLine();
+
+        System.out.println("Indtast fødselsdato (yyyy-mm-dd):");
+        LocalDate birthDate = LocalDate.parse(scanner.nextLine());
+
+        System.out.println("Vælg medlemskab:");
+        System.out.println("1. ACTIVE");
+        System.out.println("2. PASSIVE");
+
+        int membershipChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        MembershipType membershipType;
+
+        if (membershipChoice == 1) {
+            membershipType = MembershipType.ACTIVE;
+        } else {
+            membershipType = MembershipType.PASSIVE;
+        }
+
+        System.out.println("Vælg svømmetype:");
+        System.out.println("1. COMPETITION");
+        System.out.println("2. EXERCISE");
+
+        int swimmerChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        SwimmerType swimmerType;
+
+        if (swimmerChoice == 1) {
+            swimmerType = SwimmerType.COMPETITION;
+        } else {
+            swimmerType = SwimmerType.EXERCISE;
+        }
+
+        List<Discipline> disciplines = new ArrayList<>();
+
+        if (swimmerType == SwimmerType.COMPETITION) {
+            System.out.println("Vælg disciplin:");
+            System.out.println("1. CRAWL");
+            System.out.println("2. BACKSTROKE");
+            System.out.println("3. BREASTSTROKE");
+            System.out.println("4. BUTTERFLY");
+
+            int disciplineChoice = scanner.nextInt();
+            scanner.nextLine();
+
+            if (disciplineChoice == 1) {
+                disciplines.add(Discipline.CRAWL);
+            } else if (disciplineChoice == 2) {
+                disciplines.add(Discipline.BACKSTROKE);
+            } else if (disciplineChoice == 3) {
+                disciplines.add(Discipline.BREASTSTROKE);
+            } else if (disciplineChoice == 4) {
+                disciplines.add(Discipline.BUTTERFLY);
+            }
+        }
+        MemberCreation memberCreation = new MemberCreation(members);
+
+        Member member = memberCreation.createMember(
+                name,
+                birthDate,
+                membershipType,
+                swimmerType,
+                disciplines
+        );
+        members.add(member);
+
+        FileHandler fileHandler = new FileHandler();
+        fileHandler.saveMember(member);
+
+        System.out.println("Medlem oprettet med medlemsnummer: "
+                + member.getMemberNumber());
     }
 }

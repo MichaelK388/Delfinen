@@ -17,23 +17,35 @@ public class FileHandler {
     public void saveMember(Member member) {
 
         File file = new File(FILE_NAME);
-        boolean newFile = !file.exists();
+        boolean newFile = !file.exists() || file.length() == 0;
 
-        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, true))) {
+        try {
+            if (!newFile && file.length() > 0) {
+                try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
+                    raf.seek(file.length() - 1);
+                    int lastCharacter = raf.read();
 
-            if (newFile) {
-                writer.println("memberNumber;name;birthDate;membershipType;swimmerType;disciplines");
+                    if (lastCharacter != '\n') {
+                        try (FileWriter fixWriter = new FileWriter(file, true)) {
+                            fixWriter.write(System.lineSeparator());
+                        }
+                    }
+                }
             }
+            try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, true))) {
 
-            writer.println(
-                    member.getMemberNumber() + ";" +
-                            member.getName() + ";" +
-                            member.getBirthDate() + ";" +
-                            member.getMembershipType() + ";" +
-                            member.getSwimmerType() + ";" +
-                            member.getDisciplines()
-            );
-
+                if (newFile) {
+                    writer.println("memberNumber;name;birthDate;membershipType;swimmerType;disciplines");
+                }
+                writer.println(
+                        member.getMemberNumber() + ";" +
+                                member.getName() + ";" +
+                                member.getBirthDate() + ";" +
+                                member.getMembershipType() + ";" +
+                                member.getSwimmerType() + ";" +
+                                member.getDisciplines()
+                );
+            }
         } catch (IOException e) {
             System.out.println("Fejl ved gemning: " + e.getMessage());
         }

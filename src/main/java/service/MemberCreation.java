@@ -9,6 +9,16 @@ public class MemberCreation {
 
     private int nextMemberNumber = 1;
 
+    public MemberCreation() {
+    }
+    public MemberCreation(List<Member> members) {
+        for (Member member : members) {
+            if (member.getMemberNumber() >= nextMemberNumber) {
+                nextMemberNumber = member.getMemberNumber() + 1;
+            }
+        }
+    }
+
     public Member createMember(
             String name,
             LocalDate birthDate,
