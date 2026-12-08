@@ -11,7 +11,7 @@ Dette dokument beskriver systemets user stories, deres acceptkriterier og status
 
 ## Formanden
 
-### US1 – Opret medlem 🟡 Afventer bekræftelse
+### US1 – Opret medlem ✅ Færdig
 
 Som formand vil jeg kunne oprette et nyt medlem med navn, fødselsdato og medlemsform, så klubben kan registrere nye medlemmer.
 
@@ -22,7 +22,7 @@ Som formand vil jeg kunne oprette et nyt medlem med navn, fødselsdato og medlem
 
 **Krav:** F1, F2, F3
 
-### US2 – Se alle medlemmer 🟡 Afventer bekræftelse
+### US2 – Se alle medlemmer ✅ Færdig
 
 Som formand vil jeg kunne se en liste over alle medlemmer, så jeg kan få et samlet overblik over klubbens medlemmer.
 
@@ -36,7 +36,7 @@ Som formand vil jeg kunne se en liste over alle medlemmer, så jeg kan få et sa
 
 ## Kassereren
 
-### US3 – Se årligt kontingent 🟡 Afventer bekræftelse
+### US3 – Se årligt kontingent ✅ Færdig
 
 Som kasserer vil jeg kunne se hvert medlems årlige kontingent, så jeg kan holde styr på, hvad medlemmerne skal betale.
 
@@ -48,7 +48,7 @@ Som kasserer vil jeg kunne se hvert medlems årlige kontingent, så jeg kan hold
 
 **Krav:** F5
 
-### US4 – Se samlet forventet kontingentindtægt 🟡 Afventer bekræftelse
+### US4 – Se samlet forventet kontingentindtægt ✅ Færdig
 
 Som kasserer vil jeg kunne se den samlede forventede kontingentindtægt, så jeg kan få overblik over klubbens forventede indtægter.
 
@@ -58,7 +58,7 @@ Som kasserer vil jeg kunne se den samlede forventede kontingentindtægt, så jeg
 
 **Krav:** F6
 
-### US5 – Registrere kontingentbetaling 🟡 Afventer bekræftelse
+### US5 – Registrere kontingentbetaling ✅ Færdig
 
 Som kasserer vil jeg kunne registrere, at et medlem har betalt sit kontingent, så jeg kan holde styr på, hvem der har betalt.
 
@@ -68,7 +68,7 @@ Som kasserer vil jeg kunne registrere, at et medlem har betalt sit kontingent, s
 
 **Krav:** F7
 
-### US6 – Se medlemmer i restance 🟡 Afventer bekræftelse
+### US6 – Se medlemmer i restance ✅ Færdig
 
 Som kasserer vil jeg kunne se en liste over medlemmer i restance, så jeg kan følge op på manglende kontingentbetalinger.
 
@@ -83,7 +83,7 @@ Som kasserer vil jeg kunne se en liste over medlemmer i restance, så jeg kan f�
 
 ## Træneren
 
-### US7 – Se junior- og seniorhold 🟡 Afventer bekræftelse
+### US7 – Se junior- og seniorhold ✅ Færdig
 
 Som træner vil jeg kunne se klubbens junior- og seniorhold hver for sig, så jeg kan få overblik over konkurrencesvømmerne.
 
@@ -94,7 +94,7 @@ Som træner vil jeg kunne se klubbens junior- og seniorhold hver for sig, så je
 
 **Krav:** F9
 
-### US8 – Registrere træningstid 🟡 Afventer bekræftelse
+### US8 – Registrere træningstid ✅ Færdig
 
 Som træner vil jeg kunne registrere en svømmers træningstid i en disciplin, så jeg kan følge svømmerens udvikling.
 
@@ -106,7 +106,7 @@ Som træner vil jeg kunne registrere en svømmers træningstid i en disciplin, s
 
 **Krav:** F10
 
-### US9 – Registrere stævneresultat 🟡 Afventer bekræftelse
+### US9 – Registrere stævneresultat ✅ Færdig
 
 Som træner vil jeg kunne registrere en konkurrencesvømmers stævneresultat, så klubbens resultater fra konkurrencer bliver gemt.
 
@@ -116,7 +116,7 @@ Som træner vil jeg kunne registrere en konkurrencesvømmers stævneresultat, s�
 
 **Krav:** F11
 
-### US10 – Se svømmers resultater 🟡 Afventer bekræftelse
+### US10 – Se svømmers resultater ✅ Færdig
 
 Som træner vil jeg kunne se en konkurrencesvømmers trænings- og stævneresultater, så jeg kan følge svømmerens præstationer.
 
@@ -126,7 +126,7 @@ Som træner vil jeg kunne se en konkurrencesvømmers trænings- og stævneresult
 
 **Krav:** F12
 
-### US11 – Se Top 5 🟡 Afventer bekræftelse
+### US11 – Se Top 5 ✅ Færdig
 
 Som træner vil jeg kunne se de fem hurtigste svømmere i en valgt disciplin, så jeg kan vurdere, hvilke svømmere der præsterer bedst.
 
@@ -146,7 +146,7 @@ Som træner vil jeg kunne se de fem hurtigste svømmere i en valgt disciplin, s�
 
 ## Alle brugere
 
-### US12 – Automatisk lagring og indlæsning 🟡 Under udvikling
+### US12 – Automatisk lagring og indlæsning ✅ Færdig
 
 Som bruger vil jeg have, at klubbens oplysninger gemmes og indlæses automatisk, så mine registreringer ikke går tabt, når programmet lukkes.
 
@@ -160,7 +160,7 @@ Som bruger vil jeg have, at klubbens oplysninger gemmes og indlæses automatisk,
 
 ---
 
-## Beslutninger fra projektbeskrivelsen 🟡 Kan udvides
+## Beslutninger fra projektbeskrivelsen 
 
 Følgende regler er fastlagt i projektbeskrivelsen og anvendes i systemet:
 
@@ -169,19 +169,19 @@ Følgende regler er fastlagt i projektbeskrivelsen og anvendes i systemet:
 
 ---
 
-## Frivillige udvidelser 🟡 Status skal afklares
+## Frivillige udvidelser ❌ Ikke nået
 
 Disse udvidelser er beskrevet i projektbeskrivelsen.
 
 | ID | Udvidelse | Status |
 |---|---|---|
-| U1 | Formanden kan rette et medlems oplysninger, fx skifte mellem aktiv og passiv, motionist og konkurrencesvømmer, eller ændre discipliner. |  |
-| U2 | Formanden kan melde et medlem ud. |  |
-| U3 | Kassereren kan starte et nyt kontingentår, så alle står som ikke-betalt igen. |  |
-| U4 | Hvert hold har en træner, hvis navn vises på holdoversigten. |  |
-| U5 | Top 5 beregnes ud fra den bedste af både trænings- og stævnetider. |  |
-| U6 | Formanden kan søge efter et medlem på navn. |  |
-| U7 | Medlemslisten kan sorteres efter navn, alder eller medlemsnummer. |  |
-| U8 | Brugeren vælger rolle ved opstart og ser kun sin egen menu. |  |
-| U9 | Kassereren kan se, hvor meget der er indbetalt indtil nu, og hvor meget der mangler. |  |
+| U1 | Formanden kan rette et medlems oplysninger, fx skifte mellem aktiv og passiv, motionist og konkurrencesvømmer, eller ændre discipliner. | Ikke færdig |
+| U2 | Formanden kan melde et medlem ud. | Ikke færdig |
+| U3 | Kassereren kan starte et nyt kontingentår, så alle står som ikke-betalt igen. | Ikke færdig |
+| U4 | Hvert hold har en træner, hvis navn vises på holdoversigten. | Ikke færdig |
+| U5 | Top 5 beregnes ud fra den bedste af både trænings- og stævnetider. | Ikke færdig |
+| U6 | Formanden kan søge efter et medlem på navn. | Ikke færdig |
+| U7 | Medlemslisten kan sorteres efter navn, alder eller medlemsnummer. | Ikke færdig |
+| U8 | Brugeren vælger rolle ved opstart og ser kun sin egen menu. | Ikke færdig |
+| U9 | Kassereren kan se, hvor meget der er indbetalt indtil nu, og hvor meget der mangler. | Ikke færdig |
 
