@@ -52,9 +52,9 @@ public class UserInterface {
                 case 4:
                     showSeniorTeam(members);
                     break;
-//                case 5:
-//                    showTotalMembershipFee(members);
-//                    break;
+                case 5:
+                    showTotalMembershipFee(members);
+                    break;
                 case 6:
                     showMembersInArrears(members);
                     break;
@@ -138,46 +138,16 @@ public class UserInterface {
         System.out.print("Vælg: ");
     }
 
-//    public void showTotalMembershipFee(List<Member> members) {
-//
-//        PaymentService paymentService = new PaymentService();
-//
-//        double total =
-//                paymentService.calculateTotalMembershipFee(members);
-//
-//        System.out.println("Samlet forventet kontingentindtægt: "
-//                + total + " kr.");
-//    }
-private void registerPayment() {
+    public void showTotalMembershipFee(List<Member> members) {
 
-    System.out.print("Indtast medlemsnummer: ");
-    int memberNumber = scanner.nextInt();
-    scanner.nextLine();
+        PaymentService paymentService = new PaymentService();
 
-    PaymentService paymentService =
-            new PaymentService();
+        double total =
+                paymentService.calculateTotalMembershipFee(members);
 
-    boolean success =
-            paymentService.registerPayment(
-                    members,
-                    memberNumber);
-
-    if (success) {
-
-        Member member =
-                paymentService.findMemberByNumber(
-                        members,
-                        memberNumber);
-
-        FileHandler fileHandler = new FileHandler();
-        fileHandler.savePayment(member);
-
-        System.out.println("Betaling registreret.");
-
-    } else {
-        System.out.println("Medlem ikke fundet.");
+        System.out.println("Samlet forventet kontingentindtægt: "
+                + total + " kr.");
     }
-}
 
     public void showMembersInArrears(List<Member> members) {
         System.out.println("=== Medlemmer i restance ===");

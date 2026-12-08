@@ -1,4 +1,7 @@
-import domain.*;
+import domain.Discipline;
+import domain.Member;
+import domain.MembershipType;
+import domain.SwimmerType;
 import service.MemberCreation;
 import ui.UserInterface;
 import java.time.LocalDate;
