@@ -216,4 +216,34 @@ public class UserInterface {
             System.out.println("Ingen seniorsvømmere fundet.");
         }
     }
+    private void registerPayment() {
+
+        System.out.print("Indtast medlemsnummer: ");
+        int memberNumber = scanner.nextInt();
+        scanner.nextLine();
+
+        PaymentService paymentService = new PaymentService();
+
+        boolean success =
+                paymentService.registerPayment(
+                        members,
+                        memberNumber);
+
+        if (success) {
+
+            Member member =
+                    paymentService.findMemberByNumber(
+                            members,
+                            memberNumber);
+
+            FileHandler fileHandler = new FileHandler();
+            fileHandler.savePayment(member);
+
+            System.out.println("Betaling registreret.");
+
+        } else {
+
+            System.out.println("Medlem ikke fundet.");
+        }
+    }
 }

@@ -3,6 +3,7 @@ import domain.Member;
 import domain.Discipline;
 import domain.MembershipType;
 import domain.SwimmerType;
+import domain.TrainingResult;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -136,6 +137,76 @@ public class FileHandler {
         } catch (IOException e) {
             System.out.println("Fejl ved indlæsning af betalinger: "
                     + e.getMessage());
+        }
+    }
+    public void saveTrainingResult(Member member, TrainingResult result) {
+
+        String fileName = "results.csv";
+
+        File file = new File(fileName);
+        boolean writeHeader = !file.exists() || file.length() == 0;
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(fileName, true))) {
+
+            if (writeHeader) {
+                writer.println("memberNumber;discipline;date;timeInHundredths");
+            }
+
+            writer.println(
+                    member.getMemberNumber() + ";" +
+                            result.getDiscipline() + ";" +
+                            result.getDate() + ";" +
+                            result.getTimeInHundredths());
+
+        } catch (IOException e) {
+            System.out.println("Fejl ved gemning: " + e.getMessage());
+        }
+    }
+    public void loadTrainingResults(List<Member> members) {
+
+        try (BufferedReader reader =
+                     new BufferedReader(new FileReader("results.csv"))) {
+
+            reader.readLine(); // spring header over
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] data = line.split(";");
+
+                int memberNumber =
+                        Integer.parseInt(data[0]);
+
+                Discipline discipline =
+                        Discipline.valueOf(data[1]);
+
+                LocalDate date =
+                        LocalDate.parse(data[2]);
+
+                int timeInHundredths =
+                        Integer.parseInt(data[3]);
+
+                TrainingResult result =
+                        new TrainingResult(
+                                discipline,
+                                date,
+                                timeInHundredths);
+
+                for (Member member : members) {
+
+                    if (member.getMemberNumber() == memberNumber) {
+
+                        member.addTrainingResult(result);
+                        break;
+                    }
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println(
+                    "Fejl ved indlæsning af resultater: "
+                            + e.getMessage());
         }
     }
 

@@ -18,6 +18,8 @@ public class Main {
 
         fileHandler.loadPayments(members);
 
+        fileHandler.loadTrainingResults(members);
+
         UserInterface userInterface = new UserInterface(members);
 
         userInterface.startProgram();
