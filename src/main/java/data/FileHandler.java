@@ -87,13 +87,26 @@ public class FileHandler {
 
                 List<Discipline> disciplines = new ArrayList<>();
 
+                String disciplineText = data[5].trim(); //læser kolonne 5, som er discipliner
+
+                if (!disciplineText.equals("[]")) {
+
+                    String[] disciplineNames = disciplineText
+                            .substring(1, disciplineText.length() - 1) //fjerner de her: []
+                            .split(", "); //deler discipliner med komma og mellemrum
+                                                //dvs. [CRAWL, BUTTERFLY] bliver nu læst som CRAWL, BUTTERFLY
+
+                    for (String disciplineName : disciplineNames) {
+                        disciplines.add(Discipline.valueOf(disciplineName));
+                    }
+                }
                 Member member = new Member(
-                        memberNumber,
-                        name,
-                        birthDate,
-                        membershipType,
-                        swimmerType,
-                        disciplines
+                        memberNumber,       //kolonne 0
+                        name,               //kolonne 1
+                        birthDate,          //kolonne 2
+                        membershipType,     //kolonne 3
+                        swimmerType,        //kolonne 4
+                        disciplines         //kolonne 5
                 );
 
                 members.add(member);
