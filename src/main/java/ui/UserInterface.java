@@ -7,7 +7,10 @@ import java.util.ArrayList;
 import domain.Member;
 import domain.MembershipType;
 import domain.SwimmerType;
+import domain.Discipline;
 import service.PaymentService;
+import service.TopFiveService;
+import service.TopSwimmer;
 
 public class UserInterface {
 
@@ -19,13 +22,11 @@ public class UserInterface {
         scanner = new Scanner(System.in);
         members = new ArrayList<>();
     }
-
     // Constructor fra US2
     public UserInterface(List<Member> members) {
         scanner = new Scanner(System.in);
         this.members = members;
     }
-
     public void startProgram() {
         boolean running = true;
 
@@ -39,14 +40,12 @@ public class UserInterface {
                 case 1:
                     System.out.println("Opret medlem");
                     break;
-
                 case 2:
                     showAllMembers();
                     break;
                 case 3:
                     showJuniorTeam(members);
                     break;
-
                 case 4:
                     showSeniorTeam(members);
                     break;
@@ -56,21 +55,19 @@ public class UserInterface {
                 case 6:
                     showMembersInArrears(members);
                     break;
-
-
+                case 7:
+                    showTopFive();
+                    break;
                 case 0:
                     System.out.println("Program afsluttes...");
                     running = false;
                     break;
-
-
 
                 default:
                     System.out.println("Ugyldigt valg");
             }
         }
     }
-
     private void showAllMembers() {
 
         System.out.println("\n===== MEDLEMSOVERSIGT =====");
@@ -114,10 +111,8 @@ public class UserInterface {
             System.out.println("Discipliner:   " + member.getDisciplines());
             System.out.println("----------------------------");
         }
-
         System.out.println("Antal medlemmer: " + members.size());
     }
-
     private void printMenu() {
         System.out.println();
         System.out.println("=== MENU ===");
@@ -127,10 +122,10 @@ public class UserInterface {
         System.out.println("4.Vis seniorhold");
         System.out.println("5.Se samlet kontingentindtægt");
         System.out.println("6.Vis Medlemmer i restance");
+        System.out.println("7.Vis Top 5 svømmere");
         System.out.println("0.Afslut");
         System.out.print("Vælg: ");
     }
-
     public void showTotalMembershipFee(List<Member> members) {
 
         PaymentService paymentService = new PaymentService();
@@ -141,7 +136,6 @@ public class UserInterface {
         System.out.println("Samlet forventet kontingentindtægt: "
                 + total + " kr.");
     }
-
     public void showMembersInArrears(List<Member> members) {
         System.out.println("=== Medlemmer i restance ===");
 
@@ -158,9 +152,79 @@ public class UserInterface {
                 foundMembers = true;
             }
         }
-
         if (!foundMembers) {
             System.out.println("Ingen medlemmer er i restance");
+        }
+    }
+    private void showTopFive() {
+
+        System.out.println("=== TOP 5 SVØMMERE ===");
+
+        System.out.println("Vælg disciplin:");
+        System.out.println("1. Crawl");
+        System.out.println("2. Rygcrawl");
+        System.out.println("3. Brystsvømning");
+        System.out.println("4. Butterfly");
+
+        System.out.print("Vælg: ");
+        int disciplineChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        Discipline discipline;
+
+        switch (disciplineChoice) {
+            case 1:
+                discipline = Discipline.CRAWL;
+                break;
+            case 2:
+                discipline = Discipline.BACKSTROKE;
+                break;
+            case 3:
+                discipline = Discipline.BREASTSTROKE;
+                break;
+            case 4:
+                discipline = Discipline.BUTTERFLY;
+                break;
+            default:
+                System.out.println("Ugyldigt valg.");
+                return;
+        }
+        System.out.println("Vil du se juniorer eller seniorer?");
+        System.out.println("1. Juniorer");
+        System.out.println("2. Seniorer");
+        System.out.print("Vælg: ");
+
+        int ageChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        boolean junior;
+
+        if (ageChoice == 1) {
+            junior = true;
+        } else if (ageChoice == 2) {
+            junior = false;
+        } else {
+            System.out.println("Ugyldigt valg.");
+            return;
+        }
+        TopFiveService service = new TopFiveService();
+
+        List<TopSwimmer> topFive =
+                service.getTopFive(members, discipline, junior);
+
+        System.out.println("=== RESULTAT ===");
+
+        for (TopSwimmer swimmer : topFive) {
+            System.out.println(
+                    swimmer.getMember().getName()
+                            + " - "
+                            + swimmer.getResult().getTimeInHundredths()
+                            + " - "
+                            + swimmer.getResult().getDate()
+            );
+        }
+        if (topFive.isEmpty()) {
+            System.out.println("Ingen svømmere fundet.");
         }
     }
     public void showJuniorTeam(List<Member> members) {
@@ -181,7 +245,6 @@ public class UserInterface {
                 found = true;
             }
         }
-
         if (!found) {
             System.out.println("Ingen juniorsvømmere fundet.");
         }
@@ -204,7 +267,6 @@ public class UserInterface {
                 found = true;
             }
         }
-
         if (!found) {
             System.out.println("Ingen seniorsvømmere fundet.");
         }
