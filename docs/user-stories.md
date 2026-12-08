@@ -5,7 +5,7 @@ Dette dokument beskriver systemets user stories, deres acceptkriterier og status
 **Statusforklaring:**
 - ✅ Færdig
 - ❌ Ikke nået
-- 🟡 Afventer bekræftelse / Arbejdes videre på (fjernes efter rettelse/afklaring)
+- 🟡 Afventer bekræftelse (fjernes efter rettelse/afklaring)
 
 ---
 
@@ -175,10 +175,13 @@ Disse udvidelser er beskrevet i projektbeskrivelsen.
 
 | ID | Udvidelse | Status |
 |---|---|---|
-| U1 | Formanden kan rette et medlems oplysninger. | Skal afklares |
-| U2 | Formanden kan melde et medlem ud. | Skal afklares |
-| U3 | Kassereren kan starte et nyt kontingentår. | Skal afklares |
-| U4 | Hvert hold har en træner, hvis navn vises på holdoversigten. | Skal afklares |
-| U5 | Top 5 beregnes ud fra den bedste af både trænings- og stævnetider. | Skal afklares |
-| U6 | Formanden kan søge efter et medlem på navn. | Skal afklares |
+| U1 | Formanden kan rette et medlems oplysninger, fx skifte mellem aktiv og passiv, motionist og konkurrencesvømmer, eller ændre discipliner. |  |
+| U2 | Formanden kan melde et medlem ud. |  |
+| U3 | Kassereren kan starte et nyt kontingentår, så alle står som ikke-betalt igen. |  |
+| U4 | Hvert hold har en træner, hvis navn vises på holdoversigten. |  |
+| U5 | Top 5 beregnes ud fra den bedste af både trænings- og stævnetider. |  |
+| U6 | Formanden kan søge efter et medlem på navn. |  |
+| U7 | Medlemslisten kan sorteres efter navn, alder eller medlemsnummer. |  |
+| U8 | Brugeren vælger rolle ved opstart og ser kun sin egen menu. |  |
+| U9 | Kassereren kan se, hvor meget der er indbetalt indtil nu, og hvor meget der mangler. |  |
 
