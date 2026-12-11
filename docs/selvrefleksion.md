@@ -40,5 +40,5 @@
 - Michael: Koordinering er vigtigt. Det blev hurtigt uoverskueligt, så at sætte sig ind i de andres kode og forstå det og hvordan det skal sættes sammen med din egen kode skal prioriteres.
 - Issa: 
 - Fatima:
-- William:
+- William: Kommunikation er meget vigtigt i et gruppeprojekt. Når der ikke blev kommunikeret om ændringer eller branches, kunne der hurtigt opstå misforståelser eller problemer. 
 - Gruppe:
